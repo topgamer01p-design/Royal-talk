@@ -1,2 +1,93 @@
-Welcome to Royal talk
-update title 
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Talk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(160deg,#100b25,#24104a,#09091b);color:white;min-height:100vh}
+header{text-align:center;padding:22px;background:#160d30;border-bottom:1px solid #bd91ff}
+header h1{color:#e6bd62;margin:0;font-size:30px}
+header p{color:#c8b9e8}
+.container{padding:18px;max-width:600px;margin:auto}
+.welcome{text-align:center;padding:22px 10px}
+.welcome h2{color:#f4cf78}
+.card{background:#21163d;border:1px solid #674b91;border-radius:16px;padding:18px;margin:16px 0}
+.card h3{color:#f4cf78;margin-top:0}
+button{border:0;border-radius:25px;padding:12px 20px;background:#d9ad58;color:#190f2b;font-weight:bold;cursor:pointer}
+.room{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #594675;padding:14px 0}
+.room p{margin:5px 0;color:#c8b9e8;font-size:13px}
+.mic{width:100%;margin-top:12px;background:#8c5bd2;color:white}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #8262aa;background:#130d27;color:white;margin:8px 0}
+#messages{min-height:45px;color:#d8c5f5;overflow-wrap:anywhere}
+footer{text-align:center;padding:22px;color:#a99abb;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>👑 Royal Talk</h1>
+<p>Connect • Talk • Make Friends</p>
+</header>
+
+<div class="container">
+<section class="welcome">
+<h2>Welcome to Royal Talk</h2>
+<p>Your Royal Voice Chat Community</p>
+</section>
+
+<div class="card">
+<h3>🎙️ Voice Chat Rooms</h3>
+<div class="room">
+<div><strong>👑 Royal Friends</strong><p>Public Room</p></div>
+<button onclick="joinRoom('Royal Friends')">Join</button>
+</div>
+<div class="room">
+<div><strong>❤️ Love Corner</strong><p>Public Room</p></div>
+<button onclick="joinRoom('Love Corner')">Join</button>
+</div>
+<div class="room">
+<div><strong>🎵 Music Club</strong><p>Public Room</p></div>
+<button onclick="joinRoom('Music Club')">Join</button>
+</div>
+</div>
+
+<div class="card">
+<h3>🎤 Microphone</h3>
+<p id="micStatus">Microphone is OFF</p>
+<button class="mic" onclick="toggleMic()" id="micButton">Turn Mic ON</button>
+</div>
+
+<div class="card">
+<h3>💬 Royal Text Chat</h3>
+<div id="messages">Welcome to Royal Talk!</div>
+<input id="messageInput" placeholder="Write your message...">
+<button onclick="sendMessage()">Send Message</button>
+</div>
+</div>
+
+<footer>👑 Royal Talk © 2026</footer>
+
+<script>
+let micOn=false;
+function toggleMic(){
+ micOn=!micOn;
+ document.getElementById("micStatus").innerText=micOn?"Microphone is ON":"Microphone is OFF";
+ document.getElementById("micButton").innerText=micOn?"Turn Mic OFF":"Turn Mic ON";
+}
+function joinRoom(name){
+ alert("You selected: "+name+"\nLive voice connection is not connected yet.");
+}
+function sendMessage(){
+ let input=document.getElementById("messageInput");
+ if(input.value.trim()==="")return;
+ let msg=document.createElement("p");
+ msg.textContent="You: "+input.value;
+ document.getElementById("messages").appendChild(msg);
+ input.value="";
+}
+</script>
+</body>
+</html>
+
